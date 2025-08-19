@@ -1,0 +1,17 @@
+config:
+  target: "ws://localhost:3000/socket.io/?EIO=4&transport=websocket"
+  phases:
+    - duration: 10
+      arrivalRate: 20
+    - duration: 20
+      arrivalRate: 50
+scenarios:
+  - engine: "ws"
+    flow:
+      - send: '40'                 # socket.io open
+      - think: 0.5
+      - send: '42["join",{"name":"loadUser","room":"load"}]'
+      - loop:
+          - send: '42["message",{"text":"hello"}]'
+          - think: 1
+        count: 5

@@ -1,0 +1,30 @@
+{
+  "name": "realtime-chat",
+  "version": "1.0.0",
+  "description": "Scalable real-time chat with Node.js, Express, Socket.IO",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+  "dev": "nodemon server.js",
+  "start": "node server.js",
+  "test:smoke": "node scripts/smoke.js",
+  "load:autocannon": "node scripts/autocannon.js",
+  "load:artillery": "artillery run test/artillery.yml"
+},
+  "dependencies": {
+    "@socket.io/redis-adapter": "^8.2.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "helmet": "^7.1.0",
+    "ioredis": "^5.4.1",
+    "pino": "^9.2.0",
+    "socket.io": "^4.7.5",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "artillery": "^2.0.10",
+    "autocannon": "^7.14.0",
+    "nodemon": "^3.1.0"
+  }
+}
